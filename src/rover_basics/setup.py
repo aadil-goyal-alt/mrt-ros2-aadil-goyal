@@ -15,8 +15,8 @@ setup(
     zip_safe=True,
     maintainer='aadil-goyal',
     maintainer_email='26b2102@iitb.ac.in',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='Nodes needed to complete task 1 of mrt assignment 2',
+    license='Apache-2.0',
     extras_require={
         'test': [
             'pytest',
@@ -24,6 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'talker = rover_basics.battery_node:main',
+            'listener = rover_basics.battery_listener:main',
         ],
     },
 )
