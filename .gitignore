@@ -1,7 +1,14 @@
 test.txt
 
+# Python
+__pycache__/
+*.pyc
+
+# colcon build output
 build/
 install/
 log/
-__pycache__/
+
+# Packaging metadata (created by --symlink-install)
+*.egg-info/
 

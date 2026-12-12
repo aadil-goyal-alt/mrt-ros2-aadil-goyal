@@ -21,7 +21,7 @@ from std_msgs.msg import Float32
 class BatteryNode(Node):
 
     def __init__(self):
-        super().__init__('minimal_publisher')
+        super().__init__('battery_node')
         self.publisher_ = self.create_publisher(Float32, 'battery', 10)
         timer_period = 0.5  # seconds
         self.timer = self.create_timer(timer_period, self.timer_callback)

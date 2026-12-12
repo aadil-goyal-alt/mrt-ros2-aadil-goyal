@@ -24,8 +24,10 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'talker = rover_basics.battery_node:main',
-            'listener = rover_basics.battery_listener:main',
+            'battery_node = rover_basics.battery_node:main',
+            'mode_server = rover_basics.mode_server:main',
+            # 'listener = rover_basics.battery_listener:main',
+            # 'client = rover_basics.client_member_function:main',
         ],
     },
 )
