@@ -29,14 +29,14 @@ class BatteryNode(Node):
         from rcl_interfaces.msg import ParameterDescriptor
 
         my_parameter_descriptor = ParameterDescriptor(description='This describes how fast the battery drains (1% per how many mins)')
-        self.declare_parameter('drain_rate', 10, my_parameter_descriptor)
+        self.declare_parameter('drain_rate', 10.0, my_parameter_descriptor)
 
         self.i = 0
         self.battery_level = 100.0
 
     def timer_callback(self):
         self.i += 1
-        drain_rate = self.get_parameter('drain_rate').get_parameter_value().integer_value
+        drain_rate = self.get_parameter('drain_rate').get_parameter_value().double_value
 
         if self.i % (2*drain_rate) == 0 and self.battery_level > 0:
             self.battery_level -= 1
