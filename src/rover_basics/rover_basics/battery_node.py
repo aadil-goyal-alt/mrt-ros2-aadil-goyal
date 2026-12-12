@@ -31,7 +31,7 @@ class BatteryNode(Node):
 
     def timer_callback(self):
         self.i += 1
-        if self.i % 20 == 0:
+        if self.i % 20 == 0 and self.battery_level > 0:
             self.battery_level -= 1
 
         msg = Float32()
