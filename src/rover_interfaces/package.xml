@@ -3,9 +3,9 @@
 <package format="3">
   <name>rover_interfaces</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Contains the custom service files</description>
   <maintainer email="26b2102@iitb.ac.in">aadil-goyal</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>rosidl_default_generators</buildtool_depend>
   <exec_depend>rosidl_default_runtime</exec_depend>
