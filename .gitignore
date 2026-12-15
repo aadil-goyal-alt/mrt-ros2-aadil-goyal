@@ -1,4 +1,5 @@
 test.txt
+tmp/
 
 # Python
 __pycache__/

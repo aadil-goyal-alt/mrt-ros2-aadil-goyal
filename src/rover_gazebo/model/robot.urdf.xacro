@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_rover">
+
+	<xacro:property name="length" value="0.6" />
+	<xacro:property name="width" value="0.4" />
+	<xacro:property name="height" value="0.06" />
+
+	<xacro:property name="radius" value="0.1" />
+	<xacro:property name="wheelwidth" value="0.1" />
+
+	<xacro:property name="offset" value="${radius}"/>
+
+	<xacro:property name="body_mass" value="10"/>
+	<xacro:property name="wheel_mass" value="1"/>
+
+	<xacro:include filename="$(find rover_gazebo)/model/robot.gazebo"/>
+
+	<material name="red">
+		<color rgba="0.8 0.3 0.3 1"/>
+	</material>
+
+	<material name="white">
+		<color rgba="0.9 0.9 0.9 1"/>
+	</material>
+
+
+	<link name="base_link">
+		<visual>
+			<origin xyz="0 0 ${offset}"/>
+			<geometry>
+				<box size="${length} ${width} ${height}"/>
+			</geometry>
+			<material name="white"/>
+		</visual>
+		<collision>
+			<origin xyz="0 0 ${offset}"/>
+			<geometry>
+				<box size="${length} ${width} ${height}"/>
+			</geometry>
+		</collision>
+		<inertial>
+			<mass value="${body_mass}" />
+			<inertia 
+				ixx="${(width*width + height*height)*body_mass/12}"
+				iyy="${(height*height + length*length)*body_mass/12}"
+				izz="${(length*length + width*width)*body_mass/12}"
+				ixy="0.0" ixz="0.0" iyz="0.0"
+			/>
+			<origin xyz="0 0 ${offset}"/>
+		</inertial>
+	</link>
+
+
+	<xacro:macro name="wheel" params="suffix reflect1 reflect2">
+
+		<link name="wheel_${suffix}">
+			<visual>
+				<origin xyz="0 0 0" rpy="0 0 0" />
+				<geometry>
+					<cylinder radius="${radius}" length="${wheelwidth}"/>
+				</geometry>
+				<material name="red"/>
+			</visual>
+			<collision>
+				<origin xyz="0 0 0" rpy="0 0 0" />
+				<geometry>
+					<cylinder radius="${radius}" length="${wheelwidth}"/>
+				</geometry>
+			</collision>
+			<inertial>
+				<mass value="${wheel_mass}" />
+				<inertia 
+					ixx="${(3*radius*radius + wheelwidth*wheelwidth)*wheel_mass/12}"
+					iyy="${(3*radius*radius + wheelwidth*wheelwidth)*wheel_mass/12}"
+					izz="${(radius*radius)*wheel_mass/2}"
+					ixy="0.0" ixz="0.0" iyz="0.0"
+				/>
+				<origin xyz="0 0 0" rpy="0 0 0" />
+			</inertial>
+		</link>
+		<joint name="wheel_${suffix}_joint" type="continuous">
+			<axis xyz="0 0 ${reflect2}" />
+			<parent link="base_link"/>
+			<child link="wheel_${suffix}"/>
+			<origin xyz="${(3*length/8)*reflect1} ${(width+wheelwidth)/2*reflect2} ${offset}" rpy="${-reflect2*pi/2} 0 0"/>
+
+			<limit effort="50000" velocity="10"/>
+			<dynamics damping="1.0" friction="1.0" />
+		</joint>
+
+	</xacro:macro>
+
+
+    <xacro:wheel suffix="front_left" reflect1="1" reflect2="1"/>
+    <xacro:wheel suffix="front_right" reflect1="1" reflect2="-1"/>
+    <xacro:wheel suffix="back_left" reflect1="-1" reflect2="1"/>
+    <xacro:wheel suffix="back_right" reflect1="-1" reflect2="-1"/>
+
+</robot>
