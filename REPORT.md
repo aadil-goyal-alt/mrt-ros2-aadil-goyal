@@ -1,3 +1,62 @@
 
 [Link to yt vid containing the Task 2 driving vid](https://youtu.be/2PJOqYeR648)
 
+# Hi
+
+This is my Report for MRT Assignment 2.
+
+<br><br>
+
+# Task 1
+
+Here is the rqt_graph screenshot when everything is running
+
+![Task 1 RqtGraph](media/Task1_rqt_graph.png)
+
+
+<br><br>
+
+# Task 2
+
+1) Fill in th Blanks
+
+```
+[teleop node] --(topic: "\cmd_vel", type: geometry_msgs/msg/Twist)--> 
+[ ros_gz_bridge node ] --(gz topic: "/cmd_vel", type: gz.msgs.Twist)--> [ DiffDrive plugin ] --> wheels spin
+```
+
+
+2) The DiffDrive Plugin actually moves the wheels.\
+It is listening to the cmd_vel topic
+
+
+3) Assuming that you are talking about "bridge_parameters.yaml", This is what i have written
+![Task 2 Bridge Config File Screenshot](media/Task2_bridge_config_file.png)
+
+We are basically telling ros_gz_bridge to link which topics together\
+First we tell it to link ros topic clock and gz topic clock and their respective types, then we specify the direction of the link. So in this case, gz handles the clock and ros follows that clock\
+Similarly joint_states, odom and tf are linked similarly and have the direction of gz to ros\
+cmd_vel on the other hand has the direction of ros to gz because we (with the help of teleop) send msgs from ros to gz to control the rover.\
+
+cmd_vel is ros to gz because we give the input via ros (teleop_keyboard) and gz reads this\
+odom on the other hand is calculated by gz depending on what cmd_vel is, so gz publishes it\
+Hence both of them have opposite directions.
+
+
+4) The robot_state_publisher reads from its robot_description parameter and joint_states topic, and converts this info into TF transforms.
+
+
+5) gz handles its own simulation clock which is different from the computer's clock. It can slow down and speed up if the physics is heavy. It can also be paused. Bridging both of their clocks and letting gz publish on \clock ensures that both use the same clock and dont go out of sync.
+
+<br>
+
+Looking at both the ROS and GZ topics side by side
+
+<p align="center">
+    <img src="media/Task2_ros_topics.png" alt="Task 2 ROS Topics" width="48%" />
+    <img src="media/Task2_gz_topics.png" alt="Task 2 GZ Topics" width="48%" />
+</p>
+
+We can notice that clock, cmd_vel, joint_states, odom, tf are the common topics between the two\
+These are also the topics that are in the bridge config file
+
