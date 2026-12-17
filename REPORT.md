@@ -60,3 +60,10 @@ Looking at both the ROS and GZ topics side by side
 We can notice that clock, cmd_vel, joint_states, odom, tf are the common topics between the two\
 These are also the topics that are in the bridge config file
 
+<br>
+
+Here is the rqt_graph screenshot when everything is running
+
+![Task 2 RQT Graph](media/Task2_rqt_graph.png)
+
+
