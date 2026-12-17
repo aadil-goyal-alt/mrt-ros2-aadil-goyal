@@ -18,7 +18,7 @@ setup(
     zip_safe=True,
     maintainer='aadil-goyal',
     maintainer_email='26b2102@iitb.ac.in',
-    description='TODO: Package description',
+    description='This package handles gazebo stuff',
     license='Apache-2.0',
     extras_require={
         'test': [
