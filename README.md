@@ -1,0 +1,68 @@
+# Hey There
+
+This is my submissiion for the MRT Assignment 2!
+
+This readme contains details regarding how to reproduce each task
+
+<br><br>
+
+# Setup
+
+First of all Clone this repo
+`git clone https://github.com/aadil-goyal-alt/mrt-ros2-aadil-goyal.git`
+
+Now open the folder in a terminal and run `rosdep install -i --from-path src --rosdistro jazzy -y` to install all the dependencies
+
+Now build the files using `colcon build`
+
+Follow the following steps to setup a new terminal (Repeat these steps for every new terminal)
+
+1) Open the repo in the terminal
+
+2) Source ros2: `source /opt/ros/jazzy/setup.bash`
+
+3) Source this repo `source install/setup.bash`
+
+<br><br>
+
+# Task 1
+
+1) To get all the nodes running (batter_node and mode_server) run the following commmand \
+`ros2 launch rover_basics bringup.launch.py` \
+Now you can see the current mode and battery percentage
+
+2) Run this command in a new terminal (do not forget to setup the new terminal) to set the mode to "manual" \
+`ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: ’MANUAL’}"` \
+The mode will now change to manual
+
+3) Now run this command to increase the drain rate \
+`ros2 param set /battery_node drain_rate 5.0 ` \
+You will notice that now the battery decreases by 5 insated of 1
+
+
+Below attached is also the rqt_graph for when everything is running
+![Task 1 Rqt Graph](media/Task1_rqt_graph.png)
+
+
+(ros2 topic echo \battery and \mode is being run)
+
+<br><br>
+
+# Task 2
+
+1) Run the following command to view the model in rviz2 \
+`ros2 launch rover_description display.launch.py`
+
+2) Now to view the model in gz run \
+`ros2 launch rover_gazebo gazebo_model.launch.py`
+
+3) Now to control the rover, run this (in a new terminal) \
+`ros2 run teleop_twist_keyboard teleop_twist_keyboard` \
+Now press "I" while focusing the teleop terminal and you will see that the rover begins to move forward. \
+For more controls read what is written on the teleop terminal
+
+You can also view [this video](https://youtu.be/2PJOqYeR648) for a demo of me driving the rover (and crashing into a boulder)
+
+Following is the rqt_graph for when both gz and teleop is running
+![Task 2 Rqt Graph](media/Task2_rqt_graph.png)
+
