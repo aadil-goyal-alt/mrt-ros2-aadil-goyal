@@ -66,3 +66,16 @@ You can also view [this video](https://youtu.be/2PJOqYeR648) for a demo of me dr
 Following is the rqt_graph for when both gz and teleop is running
 ![Task 2 Rqt Graph](media/Task2_rqt_graph.png)
 
+
+<br><br>
+
+# Task 3
+
+### C1: The Mystery Hang
+
+Run any of the two commands, both should respond positively!
+
+1) `ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: MANUAL}"`
+
+2) `ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: AUTONOMOUS}"`
+

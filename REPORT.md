@@ -67,3 +67,14 @@ Here is the rqt_graph screenshot when everything is running
 ![Task 2 RQT Graph](media/Task2_rqt_graph.png)
 
 
+<br><br>
+
+# Task 3
+
+### C1: The Mystery Hang
+I am not sure what I am supposed to draw, but I just did a ctrl+click on the call function and it said `.. warning:: Do not call this method in a callback, or a deadlock or timeout may occur.`\
+I googled the exact wording and found 
+[documentation](https://docs.ros.org/en/iron/How-To-Guides/Sync-Vs-Async.html) 
+regarding the same saying to be craeful while making synchronous service calls, they instead recommended other ways out of which the callback one worked so i kept that\
+Now it has "MutuallyExclusiveCallbackGroup" so callbacks inside the same group cant call each other but other than that they are free to do whatever they want!
+
