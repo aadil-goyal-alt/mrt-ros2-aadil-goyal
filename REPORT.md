@@ -78,3 +78,44 @@ I googled the exact wording and found
 regarding the same saying to be craeful while making synchronous service calls, they instead recommended other ways out of which the callback one worked so i kept that\
 Now it has "MutuallyExclusiveCallbackGroup" so callbacks inside the same group cant call each other but other than that they are free to do whatever they want!
 
+<br>
+
+
+### C2: Safety Modes
+I am not sure what pass/fail means in this case, whether it means the outputs success or whether the rover did the right thing.
+
+Which and why a task failed -
+- T4 failed because i was checking \battery instead of \cmd_vel
+- T5 failed because i was not checking for MANUAL mode
+
+What output it give for every test
+
+T1:\
+![T1 image](media/Task3_C2_T1.png)
+
+T2:\
+![T2 image](media/Task3_C2_T2.png)
+
+T3:\
+![T3 image](media/Task3_C2_T3.png)
+
+T4:\
+![T4 image](media/Task3_C2_T4.png)\
+(by the log timestamps we can see that it is approx 0.5 secs)
+
+T5:\
+![T5 image](media/Task3_C2_T5.png)\
+You gotta trust me that this screenshot was taken after 5 secs
+
+T6:\
+![T6 image](media/Task3_C2_T6.png)
+
+T7:\
+![T7 image](media/Task3_C2_T7.png)
+
+T8:\
+![T8 image](media/Task3_C2_T8.png)
+
+T9:\
+![T9 image](media/Task3_C2_T9.png)
+

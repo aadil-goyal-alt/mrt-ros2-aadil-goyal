@@ -81,3 +81,17 @@ Following is the rqt_graph for when both gz and teleop is running
 
     ii) `ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: AUTONOMOUS}"`
 
+<br>
+
+### C2: Safety Modes
+
+1) Firstly open 5 terminals and source all of them
+
+2) Start publishing battery `ros2 topic pub -r 2 /battery std_msgs/msg/Float32 "{data: 50.0}"` in the first one and cmd_vel `ros2 topic pub -r 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.2}}"` in the second
+
+3) In the third run the mode_server node `ros2 run rover_brain mode_server_c2`
+
+4) In the fourth listen to the mode topic `ros2 topic echo /mode`
+
+5) Now you can tweak different things to simulate different situations. Also use the fifth terminal to call set_mode services `ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: MY_MODE}"`
+
