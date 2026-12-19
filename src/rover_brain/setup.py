@@ -28,6 +28,9 @@ setup(
             'health_node_c1 = rover_brain.c1_mode_server:main_health',
 
             'mode_server_c2 = rover_brain.c2_mode_server:main',
+
+            'counter_pub_c3 = rover_brain.c3_counter_pub:main',
+            'counter_sub_c3 = rover_brain.c3_counter_sub:main',
         ],
     },
 )

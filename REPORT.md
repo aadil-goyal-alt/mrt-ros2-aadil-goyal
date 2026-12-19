@@ -80,7 +80,6 @@ Now it has "MutuallyExclusiveCallbackGroup" so callbacks inside the same group c
 
 <br>
 
-
 ### C2: Safety Modes
 I am not sure what pass/fail means in this case, whether it means the outputs success or whether the rover did the right thing.
 
@@ -119,3 +118,19 @@ T8:\
 T9:\
 ![T9 image](media/Task3_C2_T9.png)
 
+
+<br>
+
+### C3: Lost in Transmission
+
+I expected it to be like 0 loss in RELIABLE and about 300 messages lost in BEST_EFFORT\
+but it turned out to be zero in both because of "middleware" and Fast DDS. Because of them, the msg is not sent via packets but sent via shared memory when both nodes are on the same computer. However if this was off, we would have gotten the result that i was hoping for
+
+
+If I set publisher to BEST_EFFORT and sub to RELIABLE, I get the following errors on the pub and sub side respectively
+```
+[WARN] [1797711503.177752601] [counter_sub]: New publisher discovered on topic 'counter', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+
+[WARN] [1797711503.177752601] [counter_sub]: New publisher discovered on topic 'counter', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+```
+And actually no messages are received by the sub

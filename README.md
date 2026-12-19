@@ -95,3 +95,12 @@ Following is the rqt_graph for when both gz and teleop is running
 
 5) Now you can tweak different things to simulate different situations. Also use the fifth terminal to call set_mode services `ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: MY_MODE}"`
 
+
+<br>
+
+### C3: Lost in Transmission
+
+Due to Fast DDS, we are not able to recreate the situtation the questions wants, so I see no point in explaining how to run this part\
+However if you still want to do it, then run both counter_pub_c3 and counter_sub_c3 in different terminals and wait more than 30 secs
+
+
