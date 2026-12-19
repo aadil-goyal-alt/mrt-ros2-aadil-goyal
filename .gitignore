@@ -1,5 +1,6 @@
 test.txt
 tmp/
+rover_power_guard/
 
 # Python
 __pycache__/

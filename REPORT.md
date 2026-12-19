@@ -134,3 +134,33 @@ If I set publisher to BEST_EFFORT and sub to RELIABLE, I get the following error
 [WARN] [1797711503.177752601] [counter_sub]: New publisher discovered on topic 'counter', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
 ```
 And actually no messages are received by the sub
+
+
+<br>
+
+### C4: Bug Hunt
+As soon as I ran the launch command, I see this error message
+```
+[battery_sensor-1] [WARN] [1797712688.309208757] [battery_sensor]: New subscription discovered on topic 'battery', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY
+[health_monitor-2] [WARN] [1797712688.387524839] [health_monitor]: New publisher discovered on topic 'battery', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+```
+which i recognise because of c3, so i made it so that health_monitor also uses the sensor_qos that battery_sensor uses
+
+
+Next I ran echo on the battery topic, the battery decreased by 1 every msg. So I check its freq using hz and it comes to 2\
+So that makes sense and nothings wrong here
+
+
+Next I ran echo on health_status topic, It gave no output ever. Something seriously wrong here\
+(I actually had no clue what was wrong, had to take ai help :( )
+Running node info on health_monitor we see that it is a subscriber to \clock, which shouldnt be the case\
+Going to the launch file, use_sim_time is true for health_node. After removing that parameter
+
+Next I run echo on cmd_vel_raw topic and that gives a constant x=0.4 twist. So i echo cmd_vel topic, but that doesnt even exit. That seems wrong.
+So now i run node info on the speed_limiter node, that shows that it is subscribed to \rover\health_status and publishes to \rover\cmd_vel. This must be the problem
+Inside the launch file, speed_limiter has a namespace which must have been causing this issue.
+Now cmd_vel was working with the right Twist (0.2 below 30 and 0 below 15)
+
+I feel like the pkg now works properly, so i think these are all the bugs.
+
+

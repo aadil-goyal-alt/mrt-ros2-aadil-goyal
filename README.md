@@ -104,3 +104,10 @@ Due to Fast DDS, we are not able to recreate the situtation the questions wants,
 However if you still want to do it, then run both counter_pub_c3 and counter_sub_c3 in different terminals and wait more than 30 secs
 
 
+<br>
+
+### C4: Bug Hunt
+
+Not sure how you are going to run it when the files dont in this repo\
+But if you really want to then head over to [this repo](https://github.com/omeganebula4/rover_power_guard), clone it, build it and then fix the bugs as stated in report.md, then run the launch file and echo all the topics. 
+
