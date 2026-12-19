@@ -73,9 +73,11 @@ Following is the rqt_graph for when both gz and teleop is running
 
 ### C1: The Mystery Hang
 
-Run any of the two commands, both should respond positively!
+1) First start both the nodes using `ros2 run rover_brain mode_server` and `ros2 run rover_brain health_node`
 
-1) `ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: MANUAL}"`
+2) Now, run any of the two commands, both should respond positively!
 
-2) `ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: AUTONOMOUS}"`
+    i) `ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: MANUAL}"`
+
+    ii) `ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: AUTONOMOUS}"`
 
