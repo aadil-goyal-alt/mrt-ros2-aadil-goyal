@@ -31,6 +31,8 @@ setup(
 
             'counter_pub_c3 = rover_brain.c3_counter_pub:main',
             'counter_sub_c3 = rover_brain.c3_counter_sub:main',
+
+            'waypoint_driver_c5 = rover_brain.c5_waypoint_driver:main',
         ],
     },
 )

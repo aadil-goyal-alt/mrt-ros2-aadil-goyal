@@ -108,6 +108,15 @@ However if you still want to do it, then run both counter_pub_c3 and counter_sub
 
 ### C4: Bug Hunt
 
-Not sure how you are going to run it when the files dont in this repo\
+Not sure how you are going to run it when the files dont exist in this repo\
 But if you really want to then head over to [this repo](https://github.com/omeganebula4/rover_power_guard), clone it, build it and then fix the bugs as stated in report.md, then run the launch file and echo all the topics. 
+
+
+<br>
+
+### C5: Waypoint Driver
+
+1) First run `ros2 launch rover_gazebo gazebo_model.launch.py`
+
+2) Now in another terminal run `ros2 run rover_brain waypoint_driver_c5`
 

@@ -123,7 +123,7 @@ class ModeServer(Node):
 
 
     def cmd_vel_listener_callback(self, vel=None):
-        self.get_logger().info('Received cmd_vel')
+        self.get_logger().info(f'Received cmd_vel {vel}')
         self.vel_timeout_timer.cancel()
 
         if self.mode == self.allowed_modes[2]:
@@ -137,10 +137,10 @@ class ModeServer(Node):
         self.get_logger().info(rf'Received no msg on the topic \cmd_vel, switching to {self.allowed_modes[0]} and publishing Zero Twist onto \cmd_vel')
         self.mode = self.allowed_modes[0]
 
-        linear = Vector3()
-        linear.x = 0.0
-        linear.y = 0.0
-        linear.z = 0.0
+        linear = Vector3(x=5, y=0, z=0)
+        # linear.x = 0.0
+        # linear.y = 0.0
+        # linear.z = 0.0
 
         msg = Twist()
         msg.linear = linear

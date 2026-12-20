@@ -163,4 +163,18 @@ Now cmd_vel was working with the right Twist (0.2 below 30 and 0 below 15)
 
 I feel like the pkg now works properly, so i think these are all the bugs.
 
+<br>
+
+### C5: Waypoint Driver
+How my node decides how much to steer:\
+I first calculate get the curr_position, target_position and calculate the distance. Similarly i get the current yaw, required yaw and the delta\
+Next I check if the mod of delta_yaw is large, if yes then i set the angular velocity to the max, else i make it a linear function that decreases as delta approaches zero\
+I do a similar thing for linear speed\
+Now to make it so that the rover first turns and then starts its linear motion, i decrease the max_linear_speed by a factor of 3 if delta_yaw is large.\
+
+For target behind the rover, I made it so that facing the target is important so it first turns 180 degrees and then moves towards it.\
+The factor of 3 thingy makes it super smooth too.
+
+Here is a [video](https://youtu.be/vLeLi5XGOQs) of the working rover
+
 
