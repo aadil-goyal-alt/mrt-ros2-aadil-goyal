@@ -1,6 +1,4 @@
 
-[Link to yt vid containing the Task 2 driving vid](https://youtu.be/2PJOqYeR648)
-
 # Hi
 
 This is my Report for MRT Assignment 2.
@@ -72,11 +70,11 @@ Here is the rqt_graph screenshot when everything is running
 # Task 3
 
 ### C1: The Mystery Hang
-I am not sure what I am supposed to draw, but I just did a ctrl+click on the call function and it said `.. warning:: Do not call this method in a callback, or a deadlock or timeout may occur.`\
-I googled the exact wording and found 
-[documentation](https://docs.ros.org/en/iron/How-To-Guides/Sync-Vs-Async.html) 
-regarding the same saying to be craeful while making synchronous service calls, they instead recommended other ways out of which the callback one worked so i kept that\
-Now it has "MutuallyExclusiveCallbackGroup" so callbacks inside the same group cant call each other but other than that they are free to do whatever they want!
+I didnt actually draw anything, but i understand what goes wrong.\
+We first send the cmd, then on_set_mode callback is called, which calls on_check callback and waits for its reply.\
+However, only one callback can run at a time so on_check will run after on_set_mode is done, however on_set_mode is waiting for on_check to finish. This situtation is called a deadlock.\
+There are many ways to avoid it, the method I have used is to use callback_group.\
+"MutuallyExclusiveCallbackGroup" allow callbacks inside different groups to call eachother without any issue. But those in the same group still cant call each other.
 
 <br>
 
